@@ -275,7 +275,8 @@ namespace PCProfilesApp
             try
             {
                 var snackbar = Snackbar.Make(message, duration: duration);
-                await snackbar.Show();
+                if (snackbar != null)
+                    await snackbar.Show();
                 return;
             }
             catch (Exception ex)
@@ -314,7 +315,7 @@ namespace PCProfilesApp
                                     names.Add(pkg);
                                     continue;
                                 }
-                                var label = pm.GetApplicationLabel(ai)?.ToString() ?? pkg;
+                                var label = pm?.GetApplicationLabel(ai)?.ToString() ?? pkg;
                                 names.Add(label);
                             }
                             catch
