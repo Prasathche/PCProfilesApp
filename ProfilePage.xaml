@@ -17,10 +17,10 @@
 
             <Button x:Name="profileBackButton" Grid.Column="0" Clicked="OnProfileBackClicked" Text="←" FontSize="20" BackgroundColor="Transparent" TextColor="White" WidthRequest="44" HeightRequest="144" VerticalOptions="Center" Margin="0,0,0,0" TranslationY="-8" />
                 <Label x:Name="headerTitleLabel" Grid.Column="1" FontSize="20" FontAttributes="Bold" TextColor="White" HorizontalOptions="Start" VerticalOptions="Center" Margin="8,0,0,0" />
-            <Button x:Name="headerSaveButton" Grid.Column="2" Clicked="OnSaveClicked" Text="💾" FontSize="22" FontAttributes="Bold" BackgroundColor="White" TextColor="#6A39FF" HorizontalOptions="End" VerticalOptions="Center" WidthRequest="52" HeightRequest="52" CornerRadius="26" Padding="0" />
+            <Button x:Name="headerSaveButton" Grid.Column="2" Clicked="OnSaveClicked" Text="💾" FontSize="22" FontAttributes="Bold" BackgroundColor="White" TextColor="#6A39FF" HorizontalOptions="End" VerticalOptions="Center" WidthRequest="52" HeightRequest="52" StrokeShape="RoundRectangle 26" Padding="0" />
         </Grid>
 
-        <Frame Grid.Row="1" BackgroundColor="White" CornerRadius="20" Margin="12" HasShadow="False" Padding="12" BorderColor="#E6E6E6">
+        <Border Grid.Row="1" BackgroundColor="White" StrokeShape="RoundRectangle 20" Margin="12" Padding="12" Stroke="#E6E6E6">
             <ScrollView VerticalScrollBarVisibility="Never" HorizontalScrollBarVisibility="Never">
                 <VerticalStackLayout Padding="8" Spacing="18">
 
@@ -29,7 +29,7 @@
             <Entry x:Name="nameEntry" Placeholder="Enter profile name" MaxLength="15" />
 
             <!-- Sounds Card (moved ringtone here) -->
-            <Frame CornerRadius="12" Padding="12" HasShadow="False" BackgroundColor="White" BorderColor="#E6E6E6">
+            <Border StrokeShape="RoundRectangle 12" Padding="12" BackgroundColor="White" Stroke="#E6E6E6">
                 <VerticalStackLayout Spacing="12">
                     <Label Text="Sounds" FontAttributes="Bold" />
 
@@ -82,16 +82,16 @@
                         x:Name="ringtoneButton"
                         Text="Select Ringtone"
                         HeightRequest="52"
-                        CornerRadius="12"
+                        StrokeShape="RoundRectangle 12"
                         BackgroundColor="#6A39FF"
                         TextColor="White"
                         FontAttributes="Bold"
                         HorizontalOptions="Fill" />
                 </VerticalStackLayout>
-            </Frame>
+            </Border>
 
             <!-- Connectivity Card (moved to second) -->
-            <Frame CornerRadius="12" Padding="12" HasShadow="False" BackgroundColor="White" BorderColor="#E6E6E6">
+            <Border StrokeShape="RoundRectangle 12" Padding="12" BackgroundColor="White" Stroke="#E6E6E6">
                 <VerticalStackLayout Spacing="8">
                     <Label Text="Connectivity" FontAttributes="Bold" />
 
@@ -114,21 +114,21 @@
                         
                     </Grid>
                 </VerticalStackLayout>
-            </Frame>
+            </Border>
 
             <!-- Select Apps to Launch section (third) -->
-            <Frame CornerRadius="12" Padding="12" HasShadow="False" BackgroundColor="White" BorderColor="#E6E6E6">
+            <Border StrokeShape="RoundRectangle 12" Padding="12" BackgroundColor="White" Stroke="#E6E6E6">
                 <VerticalStackLayout Spacing="8">
                     <Label Text="Select Apps to Launch" FontAttributes="Bold" />
                     <VerticalStackLayout Spacing="8" Padding="0,8,0,0">
-                        <Button x:Name="selectAppsButton" Text="Apps" Clicked="OnSelectAppsClicked" BackgroundColor="#6A39FF" TextColor="White" CornerRadius="12" HeightRequest="52" HorizontalOptions="Fill" />
+                        <Button x:Name="selectAppsButton" Text="Apps" Clicked="OnSelectAppsClicked" BackgroundColor="#6A39FF" TextColor="White" StrokeShape="RoundRectangle 12" HeightRequest="52" HorizontalOptions="Fill" />
                         <Label x:Name="appsSummaryLabel" Text="No apps selected" FontSize="12" Opacity="0.8" />
                     </VerticalStackLayout>
                 </VerticalStackLayout>
-            </Frame>
+            </Border>
 
                 </VerticalStackLayout>
             </ScrollView>
-        </Frame>
+        </Border>
     </Grid>
 </ContentPage>
