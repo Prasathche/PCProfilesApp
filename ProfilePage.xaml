@@ -40,6 +40,7 @@
                             <RowDefinition Height="Auto" />
                             <RowDefinition Height="Auto" />
                             <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
                         </Grid.RowDefinitions>
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="Auto" />
@@ -111,7 +112,12 @@
                             <Label Text="Bluetooth" FontAttributes="Bold" VerticalOptions="Center" Margin="8,0,0,0" />
                         </HorizontalStackLayout>
                         <Switch x:Name="bluetoothSwitch" Grid.Row="0" Grid.Column="1" Toggled="OnBluetoothToggled" VerticalOptions="Center" />
-                        
+
+                        <HorizontalStackLayout Grid.Row="1" Grid.Column="0" VerticalOptions="Center">
+                            <Label Text="📶" FontSize="18" VerticalOptions="Center" />
+                            <Label Text="Wi-Fi" FontAttributes="Bold" VerticalOptions="Center" Margin="8,0,0,0" />
+                        </HorizontalStackLayout>
+                        <Switch x:Name="wifiSwitch" Grid.Row="1" Grid.Column="1" Toggled="OnWifiToggled" VerticalOptions="Center" />
                     </Grid>
                 </VerticalStackLayout>
             </Border>
