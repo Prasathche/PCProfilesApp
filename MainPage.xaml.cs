@@ -400,39 +400,7 @@ namespace PCProfilesApp
                     results.Add($"Bluetooth: Failed ({ex.Message})");
                 }
 
-                // Wi-Fi: Android 10+ requires the user to change Wi-Fi in the system panel.
-                try
-                {
-                    var wifiManager = (Android.Net.Wifi.WifiManager?)Android.App.Application.Context.GetSystemService(Android.Content.Context.WifiService);
-                    if (wifiManager != null)
-                    {
-                        if (OperatingSystem.IsAndroidVersionAtLeast(29))
-                        {
-                            var activity = Platform.CurrentActivity;
-                            var intent = new Android.Content.Intent(Android.Provider.Settings.Panel.ActionWifi);
-                            intent.AddFlags(Android.Content.ActivityFlags.NewTask);
-                            activity?.StartActivity(intent);
-                            results.Add($"Wi-Fi: Opened system Wi-Fi panel. Please turn Wi-Fi {(p.IsWifiEnabled ? "on" : "off")} there.");
-                            anySucceeded = true;
-                        }
-                        else
-                        {
-                            var changed = wifiManager.SetWifiEnabled(p.IsWifiEnabled);
-                            results.Add(changed
-                                ? $"Wi-Fi: {(p.IsWifiEnabled ? "enable" : "disable")} request sent"
-                                : "Wi-Fi: Toggle request was rejected");
-                            anySucceeded |= changed;
-                        }
-                    }
-                    else
-                    {
-                        results.Add("Wi-Fi: Wi-Fi service unavailable");
-                    }
-                }
-                catch (System.Exception ex)
-                {
-                    results.Add($"Wi-Fi: Failed ({ex.Message})");
-                }
+
 
                 // Launch selected apps (package names)
                 try
