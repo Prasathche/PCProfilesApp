@@ -26,7 +26,6 @@ namespace PCProfilesApp
         private readonly TimeSpan _deleteConfirmWindow = TimeSpan.FromSeconds(6);
 
         private static bool _permissionsPrompted = false;
-        private static bool _permissionModalVisible = false;
 
         public MainPage()
         {
@@ -253,7 +252,7 @@ namespace PCProfilesApp
 
             try
             {
-                var audio = (AudioManager)ctx.GetSystemService(Context.AudioService);
+                var audio = ctx.GetSystemService(Context.AudioService) as AudioManager;
                 if (audio != null)
                 {
                     void SetVol(Android.Media.Stream s, int percent, string name)
@@ -410,7 +409,7 @@ namespace PCProfilesApp
                             try
                             {
                                 var pm = ctxApp.PackageManager;
-                                var intent = pm.GetLaunchIntentForPackage(pkg);
+                                var intent = pm?.GetLaunchIntentForPackage(pkg);
                                 if (intent != null)
                                 {
                                     intent.AddFlags(Android.Content.ActivityFlags.NewTask);
