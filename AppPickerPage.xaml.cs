@@ -193,7 +193,7 @@ namespace PCProfilesApp
                         if (pkg == myPackage)
                             continue;
 
-                        var label = ri.LoadLabel(pm)?.ToString() ?? pkg;
+                        var label = ri.LoadLabel(pm!)?.ToString() ?? pkg;
                         var isSel = preselected != null && preselected.Contains(pkg);
 
                         if (!addedPackages.Add(pkg))
