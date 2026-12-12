@@ -340,7 +340,8 @@ namespace PCProfilesApp
                 // Bluetooth toggle: try programmatic toggle via MainActivity helper
                 try
                 {
-                    var adapter = Android.Bluetooth.BluetoothAdapter.DefaultAdapter;
+                    var bluetoothManager = (Android.Bluetooth.BluetoothManager?)Android.App.Application.Context.GetSystemService(Android.Content.Context.BluetoothService);
+                    var adapter = bluetoothManager?.Adapter;
                     if (adapter != null)
                     {
                         var toggled = false;
