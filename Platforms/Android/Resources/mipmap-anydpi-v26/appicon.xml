@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+  <!-- Background should be a solid color or a drawable providing background artwork -->
+  <background android:drawable="@drawable/appicon_background" />
+  <!-- Foreground should be a drawable that centers the artwork and preserves transparency -->
+  <foreground android:drawable="@drawable/appicon_foreground" />
+</adaptive-icon>

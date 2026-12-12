@@ -2,6 +2,7 @@ using System.Linq;
 using PCProfilesApp.Models;
 using PCProfilesApp.Services;
 using Microsoft.Maui.ApplicationModel;
+using CommunityToolkit.Mvvm.Messaging;
 using CommunityToolkit.Maui.Alerts;
 using CommunityToolkit.Maui.Core;
 #if ANDROID
@@ -245,7 +246,7 @@ namespace PCProfilesApp
             // Success: show non-blocking auto-dismiss message for 3 seconds (do not block), then navigate back
             _ = ShowAutoPopup("Profile saved successfully");
             // Notify listeners that profiles changed so UI can refresh immediately
-            try { Microsoft.Maui.Controls.MessagingCenter.Send(this, "ProfilesChanged"); } catch { }
+            WeakReferenceMessenger.Default.Send(new ProfilesChangedMessage());
             // Use Shell navigation when available to return to the previous page
             try { await Shell.Current.GoToAsync(".."); } catch { await Navigation.PopAsync(); }
         }

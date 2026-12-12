@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<inset xmlns:android="http://schemas.android.com/apk/res/android"
+    android:insetLeft="48dp"
+    android:insetTop="48dp"
+    android:insetRight="48dp"
+    android:insetBottom="48dp">
+  <!-- Use the generated foreground asset so we preserve expected padding and transparency -->
+  <bitmap android:src="@mipmap/appicon_scaled_foreground" android:gravity="center" />
+</inset>

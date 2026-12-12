@@ -1,0 +1,53 @@
+# Visual Studio / .NET
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Build output
+bin/
+obj/
+**/bin/
+**/obj/
+
+# MAUI / Android artifacts
+artifacts/
+temp_apk/
+*.apk
+*.aab
+*.apks
+
+# Keystore and signing
+**/keystore/
+*.keystore
+*.p12
+*.jks
+
+# Temporary and debug artifacts
+device_screenshots/
+*.log
+tmp_*.json
+artifacts/tmp_profiles.json
+
+# Rider / IDE
+.idea/
+*.iml
+
+# Node / npm etc
+node_modules/
+
+# Mac build artifacts
+*.ds_store
+
+# Packages
+*.nupkg
+packages/
+
+# Ignore publish outputs
+publish/
+
+# Prevent accidentally committed large files
+*.zip
+*.tar.gz
+

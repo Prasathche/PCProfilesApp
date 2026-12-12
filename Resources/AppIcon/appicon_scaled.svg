@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024" version="1.1">
+  <rect width="100%" height="100%" fill="none" />
+  <!-- Embedded raster of app icon, scaled to 60% and centered to add padding -->
+<image
+  x="205"
+  y="205"
+  width="614"
+  height="614"
+  preserveAspectRatio="xMidYMid meet"
+  href="../AppIcon/appicon.png" />
+</svg>

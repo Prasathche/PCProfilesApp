@@ -1,0 +1,100 @@
+#if ANDROID
+using Android;
+using Android.App;
+using Android.Bluetooth;
+using Android.Content;
+using Android.Content.PM;
+using Android.OS;
+using Android.Provider;
+using AndroidX.Core.App;
+using AndroidX.Core.Content;
+using CommunityToolkit.Mvvm.Messaging;
+using PCProfilesApp.Models;
+
+namespace PCProfilesApp
+{
+    [Activity(
+        Theme = "@style/Maui.SplashTheme",
+        MainLauncher = true,
+        ConfigurationChanges = ConfigChanges.ScreenSize | ConfigChanges.Orientation |
+            ConfigChanges.UiMode | ConfigChanges.ScreenLayout | ConfigChanges.SmallestScreenSize |
+            ConfigChanges.Density)]
+    public class MainActivity : MauiAppCompatActivity
+    {
+        public const int RingtonePickerRequestCode = 9001;
+        private const int BluetoothPermissionRequestCode = 9002;
+
+        private TaskCompletionSource<bool>? _bluetoothPermissionCompletion;
+        public static TaskCompletionSource<string?>? RingtonePickerTcs { get; set; }
+
+        public Task<bool> RequestBluetoothConnectPermissionAsync()
+        {
+            if (Build.VERSION.SdkInt < BuildVersionCodes.S)
+                return Task.FromResult(true);
+
+            if (ContextCompat.CheckSelfPermission(this, Manifest.Permission.BluetoothConnect) ==
+                Permission.Granted)
+                return Task.FromResult(true);
+
+            _bluetoothPermissionCompletion = new TaskCompletionSource<bool>(
+                TaskCreationOptions.RunContinuationsAsynchronously);
+            ActivityCompat.RequestPermissions(
+                this,
+                new[] { Manifest.Permission.BluetoothConnect },
+                BluetoothPermissionRequestCode);
+            return _bluetoothPermissionCompletion.Task;
+        }
+
+        public Task<bool> RequestWriteSettingsPermissionAsync()
+        {
+            if (Build.VERSION.SdkInt < BuildVersionCodes.M || Settings.System.CanWrite(this))
+                return Task.FromResult(true);
+
+            var intent = new Intent(Settings.ActionManageWriteSettings);
+            intent.SetData(Android.Net.Uri.Parse($"package:{PackageName}"));
+            StartActivity(intent);
+            return Task.FromResult(false);
+        }
+
+        public Task<bool> ToggleBluetoothAsync(bool enabled)
+        {
+            var changed = BluetoothAdapter.DefaultAdapter is { } adapter &&
+                (enabled ? adapter.Enable() : adapter.Disable());
+
+            if (changed)
+                WeakReferenceMessenger.Default.Send(new BluetoothStateChangedMessage(enabled));
+
+            return Task.FromResult(changed);
+        }
+
+        public override void OnRequestPermissionsResult(
+            int requestCode,
+            string[] permissions,
+            Permission[] grantResults)
+        {
+            base.OnRequestPermissionsResult(requestCode, permissions, grantResults);
+
+            if (requestCode != BluetoothPermissionRequestCode)
+                return;
+
+            _bluetoothPermissionCompletion?.TrySetResult(
+                grantResults.Length > 0 && grantResults[0] == Permission.Granted);
+            _bluetoothPermissionCompletion = null;
+        }
+
+        protected override void OnActivityResult(int requestCode, Result resultCode, Intent? data)
+        {
+            base.OnActivityResult(requestCode, resultCode, data);
+
+            if (requestCode != RingtonePickerRequestCode)
+                return;
+
+            var pickedUri = resultCode == Result.Ok
+                ? data?.GetParcelableExtra("android.intent.extra.ringtone.PICKED_URI")?.ToString()
+                : null;
+            RingtonePickerTcs?.TrySetResult(pickedUri);
+            RingtonePickerTcs = null;
+        }
+    }
+}
+#endif

@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="PCProfilesApp.AppPickerPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Shell.NavBarIsVisible="False">
+
+    <Grid RowDefinitions="Auto,*">
+        <Grid BackgroundColor="#6A39FF" Padding="12,24,12,12" HeightRequest="72">
+            <Label Text="Select Apps to Launch" FontSize="20" FontAttributes="Bold" TextColor="White" VerticalOptions="Center" HorizontalOptions="Center"/>
+        </Grid>
+
+        <StackLayout Grid.Row="1" Padding="12" Spacing="12">
+            <Label Text="Tap items to toggle selection. Press Save when done." />
+
+            <Grid ColumnDefinitions="Auto,Auto" ColumnSpacing="8">
+                <Label Text="Show Icons" VerticalOptions="Center" />
+                <Switch x:Name="showIconsSwitch" Toggled="OnShowIconsToggled" Grid.Column="1" VerticalOptions="Center" />
+            </Grid>
+
+            <ListView x:Name="appsListView" HasUnevenRows="True" SelectionMode="None" ItemTapped="OnItemTapped">
+                <ListView.ItemTemplate>
+                    <DataTemplate>
+                        <ViewCell>
+                            <Grid Padding="8" ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12">
+                                <Image Source="{Binding Icon}" WidthRequest="{Binding IconVisibleSize}" HeightRequest="{Binding IconVisibleSize}" VerticalOptions="Center" />
+                                <Label Text="{Binding Label}" Grid.Column="1" VerticalOptions="Center" />
+                                <CheckBox IsChecked="{Binding IsSelected, Mode=TwoWay}" Grid.Column="2" VerticalOptions="Center" />
+                            </Grid>
+                        </ViewCell>
+                    </DataTemplate>
+                </ListView.ItemTemplate>
+            </ListView>
+
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                <Button Text="Cancel" Clicked="OnCancelClicked" />
+                <Button Text="Save" Clicked="OnSaveClicked" />
+            </Grid>
+        </StackLayout>
+        
+        <!-- Loading overlay shown while installed apps are enumerated -->
+        <Grid x:Name="loadingOverlay" BackgroundColor="#80000000" IsVisible="False" Grid.RowSpan="2">
+            <VerticalStackLayout HorizontalOptions="Center" VerticalOptions="Center">
+                <ActivityIndicator x:Name="loadingIndicator" IsRunning="True" Color="#FFFFFF" WidthRequest="48" HeightRequest="48" />
+                <Label Text="Loading apps…" TextColor="White" HorizontalOptions="Center" Margin="0,8,0,0" />
+            </VerticalStackLayout>
+        </Grid>
+    </Grid>
+</ContentPage>

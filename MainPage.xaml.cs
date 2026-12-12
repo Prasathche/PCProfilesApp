@@ -1,6 +1,7 @@
 ﻿using PCProfilesApp.Models;
 using PCProfilesApp.Services;
 using Microsoft.Maui.ApplicationModel;
+using CommunityToolkit.Mvvm.Messaging;
 using CommunityToolkit.Maui.Alerts;
 using CommunityToolkit.Maui.Core;
 #if ANDROID
@@ -35,41 +36,30 @@ namespace PCProfilesApp
             try { global::Android.Util.Log.Info("PCProfilesApp.Main", "MainPage ctor completed"); } catch { }
 #endif
 
-            // Refresh list when profiles change
+            WeakReferenceMessenger.Default.Register<MainPage, ProfilesChangedMessage>(
+                this,
+                (recipient, message) => _ = recipient.RefreshProfilesAsync());
+            WeakReferenceMessenger.Default.Register<MainPage, BluetoothStateChangedMessage>(
+                this,
+                (recipient, message) => MainThread.BeginInvokeOnMainThread(
+                    () => _ = recipient.ShowFlyout(message.Value ? "Bluetooth enabled" : "Bluetooth disabled")));
+        }
+
+        private async Task RefreshProfilesAsync()
+        {
             try
             {
-                MessagingCenter.Subscribe<ProfilePage>(this, "ProfilesChanged", async _ =>
+                profiles = await ProfileService.LoadProfilesAsync();
+                await MainThread.InvokeOnMainThreadAsync(() =>
                 {
-                    try
-                    {
-                        var fresh = await ProfileService.LoadProfilesAsync();
-                        profiles = fresh;
-                        MainThread.BeginInvokeOnMainThread(() =>
-                        {
-                            profilesList.ItemsSource = null;
-                            profilesList.ItemsSource = profiles;
-                        });
-                    }
-                    catch { }
+                    profilesList.ItemsSource = null;
+                    profilesList.ItemsSource = profiles;
                 });
-                // Listen for Bluetooth state changes from Android activity
-                try
-                {
-                    MessagingCenter.Subscribe<MainActivity, bool>(this, "BluetoothStateChanged", (sender, enabled) =>
-                    {
-                        try
-                        {
-                            MainThread.BeginInvokeOnMainThread(() =>
-                            {
-                                _ = ShowFlyout(enabled ? "Bluetooth enabled" : "Bluetooth disabled");
-                            });
-                        }
-                        catch { }
-                    });
-                }
-                catch { }
             }
-            catch { }
+            catch (Exception ex)
+            {
+                System.Diagnostics.Debug.WriteLine($"Profile refresh error: {ex}");
+            }
         }
 
         // 🔴 DO NOT use async void for startup logic
