@@ -96,6 +96,7 @@ namespace PCProfilesApp
 
                 // Load toggle preferences
                 bluetoothSwitch.IsToggled = bound.IsBluetoothEnabled;
+                wifiSwitch.IsToggled = bound.IsWifiEnabled;
 
                 // Load apps to launch and keep reference to same list
                 appsToLaunch = bound.AppsToLaunch ?? new System.Collections.Generic.List<string>();
@@ -125,6 +126,7 @@ namespace PCProfilesApp
 
                 ringtoneButton.Text = string.IsNullOrWhiteSpace(newBound.RingtoneTitle) ? "Select Ringtone" : newBound.RingtoneTitle;
                 bluetoothSwitch.IsToggled = newBound.IsBluetoothEnabled;
+                wifiSwitch.IsToggled = newBound.IsWifiEnabled;
                 appsToLaunch = newBound.AppsToLaunch ?? new System.Collections.Generic.List<string>();
 
                 // New profile: default ringtone slider to 0 only when we created the
@@ -210,6 +212,7 @@ namespace PCProfilesApp
                 NotificationVolume = (int)notificationSlider.Value,
                 Brightness = brightnessSlider.Value,
                 IsBluetoothEnabled = bluetoothSwitch.IsToggled,
+                IsWifiEnabled = wifiSwitch.IsToggled,
                 AppsToLaunch = appsToLaunch
             };
 
@@ -233,6 +236,7 @@ namespace PCProfilesApp
                 existingProfile.RingtoneVolume = newProfile.RingtoneVolume;
                 existingProfile.Brightness = newProfile.Brightness;
                 existingProfile.IsBluetoothEnabled = newProfile.IsBluetoothEnabled;
+                existingProfile.IsWifiEnabled = newProfile.IsWifiEnabled;
                 existingProfile.AppsToLaunch = new System.Collections.Generic.List<string>(newProfile.AppsToLaunch ?? new System.Collections.Generic.List<string>());
             }
             else
