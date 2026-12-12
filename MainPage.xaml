@@ -26,7 +26,7 @@
                             <Border Margin="0,8" StrokeShape="RoundRectangle 12" BackgroundColor="#6A39FF" Padding="12" HeightRequest="72">
                                 <Border.GestureRecognizers>
                                     <TapGestureRecognizer Tapped="OnProfileTapped" CommandParameter="{Binding .}" NumberOfTapsRequired="1" />
-                                </Frame.GestureRecognizers>
+                                </Border.GestureRecognizers>
                                 <Grid>
                                     <Grid.ColumnDefinitions>
                                         <ColumnDefinition Width="*" />
