@@ -166,7 +166,7 @@ namespace PCProfilesApp
                 mainIntent.AddCategory(Intent.CategoryLauncher);
 
                 // Query on background thread (we are already running inside Task.Run from ctor)
-                var resolveInfos = pm.QueryIntentActivities(mainIntent, 0) ?? new System.Collections.Generic.List<ResolveInfo>();
+                var resolveInfos = pm?.QueryIntentActivities(mainIntent, 0) ?? new System.Collections.Generic.List<ResolveInfo>();
                 var myPackage = activity.PackageName;
 
                 // Create lightweight AppItem entries (labels only) to populate the list quickly
@@ -351,7 +351,7 @@ namespace PCProfilesApp
                                     else
                                     {
                                         var targetSize = 64;
-                                        var bitmap = Android.Graphics.Bitmap.CreateBitmap(targetSize, targetSize, Android.Graphics.Bitmap.Config.Argb8888);
+                                        var bitmap = Android.Graphics.Bitmap.CreateBitmap(targetSize, targetSize, Android.Graphics.Bitmap.Config.Argb8888!);
                                         var canvas = new Android.Graphics.Canvas(bitmap);
                                         drawable.SetBounds(0, 0, canvas.Width, canvas.Height);
                                         drawable.Draw(canvas);
@@ -362,7 +362,7 @@ namespace PCProfilesApp
                                     {
                                         using (var ms = new System.IO.MemoryStream())
                                         {
-                                            bmp.Compress(Android.Graphics.Bitmap.CompressFormat.Png, 80, ms);
+                                            bmp.Compress(Android.Graphics.Bitmap.CompressFormat.Png!, 80, ms);
                                             bytes = ms.ToArray();
                                             imgSource = Microsoft.Maui.Controls.ImageSource.FromStream(() => new System.IO.MemoryStream(bytes));
                                         }
