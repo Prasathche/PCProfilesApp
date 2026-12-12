@@ -175,7 +175,7 @@ namespace PCProfilesApp
             {
                 var ctx = Android.App.Application.Context;
                 MainThread.BeginInvokeOnMainThread(() =>
-                    Android.Widget.Toast.MakeText(ctx, message, Android.Widget.ToastLength.Long).Show());
+                    Android.Widget.Toast.MakeText(ctx, message, Android.Widget.ToastLength.Long)?.Show());
                 return;
             }
             catch { }
