@@ -12,7 +12,6 @@ namespace PCProfilesApp.Models
         public int NotificationVolume { get; set; }
         public double Brightness { get; set; } = -1;
         public bool IsBluetoothEnabled { get; set; }
-        public bool IsWifiEnabled { get; set; }
         public List<string> AppsToLaunch { get; set; } = new();
     }
 }
