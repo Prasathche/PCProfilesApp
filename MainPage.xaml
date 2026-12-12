@@ -12,19 +12,19 @@
                 <ColumnDefinition Width="Auto" />
             </Grid.ColumnDefinitions>
             <Label Text="Profiles" Grid.Column="0" VerticalOptions="Center" HorizontalOptions="Start" FontSize="24" FontAttributes="Bold" TextColor="White" />
-            <Button x:Name="headerAddButton" Grid.Column="1" Clicked="OnAddProfileClicked" Text="+" FontSize="26" FontAttributes="Bold" BackgroundColor="White" TextColor="#6A39FF" HorizontalOptions="End" VerticalOptions="Center" WidthRequest="52" HeightRequest="52" CornerRadius="26" Padding="0" />
+            <Button x:Name="headerAddButton" Grid.Column="1" Clicked="OnAddProfileClicked" Text="+" FontSize="26" FontAttributes="Bold" BackgroundColor="White" TextColor="#6A39FF" HorizontalOptions="End" VerticalOptions="Center" WidthRequest="52" HeightRequest="52" StrokeShape="RoundRectangle 26" Padding="0" />
         </Grid>
 
 
         <!-- Content area -->
         <AbsoluteLayout Grid.Row="1">
             <!-- White card container matching the design -->
-            <Frame BackgroundColor="White" CornerRadius="20" Margin="12" HasShadow="False" AbsoluteLayout.LayoutBounds="0,0,1,1" AbsoluteLayout.LayoutFlags="All" Padding="12">
+            <Border BackgroundColor="White" StrokeShape="RoundRectangle 20" Margin="12" AbsoluteLayout.LayoutBounds="0,0,1,1" AbsoluteLayout.LayoutFlags="All" Padding="12">
                 <CollectionView x:Name="profilesList" SelectionMode="None" ItemsLayout="VerticalList">
                     <CollectionView.ItemTemplate>
                         <DataTemplate>
-                            <Frame Margin="0,8" CornerRadius="12" HasShadow="False" BackgroundColor="#6A39FF" Padding="12" HeightRequest="72">
-                                <Frame.GestureRecognizers>
+                            <Border Margin="0,8" StrokeShape="RoundRectangle 12" BackgroundColor="#6A39FF" Padding="12" HeightRequest="72">
+                                <Border.GestureRecognizers>
                                     <TapGestureRecognizer Tapped="OnProfileTapped" CommandParameter="{Binding .}" NumberOfTapsRequired="1" />
                                 </Frame.GestureRecognizers>
                                 <Grid>
@@ -41,11 +41,11 @@
                                         <ImageButton Source="delete.svg" BackgroundColor="Transparent" WidthRequest="44" HeightRequest="44" Padding="10" Clicked="OnDeleteClicked" CommandParameter="{Binding .}" />
                                     </HorizontalStackLayout>
                                 </Grid>
-                            </Frame>
+                            </Border>
                         </DataTemplate>
                     </CollectionView.ItemTemplate>
                 </CollectionView>
-            </Frame>
+            </Border>
 
             <!-- Loading overlay (hidden by default) -->
             <Grid x:Name="loadingOverlay" BackgroundColor="#80000000" IsVisible="False" AbsoluteLayout.LayoutBounds="0,0,1,1" AbsoluteLayout.LayoutFlags="All">
