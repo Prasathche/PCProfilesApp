@@ -96,9 +96,7 @@ namespace PCProfilesApp
             string? pickedUri = null;
             if (resultCode == Result.Ok && data != null)
             {
-                var uri = OperatingSystem.IsAndroidVersionAtLeast(33)
-                    ? data.GetParcelableExtra<Android.Net.Uri>("android.intent.extra.ringtone.PICKED_URI")
-                    : data.GetParcelableExtra("android.intent.extra.ringtone.PICKED_URI") as Android.Net.Uri;
+                var uri = data.GetParcelableExtra("android.intent.extra.ringtone.PICKED_URI") as Android.Net.Uri;
                 pickedUri = uri?.ToString();
             }
             RingtonePickerTcs?.TrySetResult(pickedUri);
