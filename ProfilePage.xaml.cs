@@ -261,7 +261,7 @@ namespace PCProfilesApp
             try
             {
                 var ctx = Android.App.Application.Context;
-                MainThread.BeginInvokeOnMainThread(() => Android.Widget.Toast.MakeText(ctx, message, Android.Widget.ToastLength.Long).Show());
+                MainThread.BeginInvokeOnMainThread(() => Android.Widget.Toast.MakeText(ctx, message, Android.Widget.ToastLength.Long)?.Show());
                 // don't await here — allow the toast to display while we continue
                 return;
             }
