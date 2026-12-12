@@ -160,6 +160,11 @@ namespace PCProfilesApp
                 }
 
                 var pm = activity.PackageManager;
+                if (pm == null)
+                {
+                    MainThread.BeginInvokeOnMainThread(() => appsListView.ItemsSource = new ObservableCollection<AppItem>());
+                    return;
+                }
 
                 // Use the MAIN+LAUNCHER intent to find all launchable apps
                 var mainIntent = new Intent(Intent.ActionMain, null);
