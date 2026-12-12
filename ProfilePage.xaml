@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="PCProfilesApp.ProfilePage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Shell.NavBarIsVisible="False">
+
+    <Grid RowDefinitions="Auto,*">
+
+        <!-- Top App Bar (merged with back button) -->
+        <Grid Grid.Row="0" BackgroundColor="#6A39FF" Padding="12,24,12,12" HeightRequest="72">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+
+            <Button x:Name="profileBackButton" Grid.Column="0" Clicked="OnProfileBackClicked" Text="←" FontSize="20" BackgroundColor="Transparent" TextColor="White" WidthRequest="44" HeightRequest="144" VerticalOptions="Center" Margin="0,0,0,0" TranslationY="-8" />
+                <Label x:Name="headerTitleLabel" Grid.Column="1" FontSize="20" FontAttributes="Bold" TextColor="White" HorizontalOptions="Start" VerticalOptions="Center" Margin="8,0,0,0" />
+            <Button x:Name="headerSaveButton" Grid.Column="2" Clicked="OnSaveClicked" Text="💾" FontSize="22" FontAttributes="Bold" BackgroundColor="White" TextColor="#6A39FF" HorizontalOptions="End" VerticalOptions="Center" WidthRequest="52" HeightRequest="52" CornerRadius="26" Padding="0" />
+        </Grid>
+
+        <Frame Grid.Row="1" BackgroundColor="White" CornerRadius="20" Margin="12" HasShadow="False" Padding="12" BorderColor="#E6E6E6">
+            <ScrollView VerticalScrollBarVisibility="Never" HorizontalScrollBarVisibility="Never">
+                <VerticalStackLayout Padding="8" Spacing="18">
+
+            
+            <!-- Name (limit to 15 chars) -->
+            <Entry x:Name="nameEntry" Placeholder="Enter profile name" MaxLength="15" />
+
+            <!-- Sounds Card (moved ringtone here) -->
+            <Frame CornerRadius="12" Padding="12" HasShadow="False" BackgroundColor="White" BorderColor="#E6E6E6">
+                <VerticalStackLayout Spacing="12">
+                    <Label Text="Sounds" FontAttributes="Bold" />
+
+                    <Grid ColumnSpacing="8" RowSpacing="12">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+
+                        <HorizontalStackLayout Grid.Row="0" Grid.Column="0" VerticalOptions="Center">
+                            <Label Text="🔊" FontSize="18" VerticalOptions="Center" />
+                            <Label Text="Media" FontAttributes="Bold" VerticalOptions="Center" Margin="8,0,0,0" />
+                        </HorizontalStackLayout>
+                        <Slider x:Name="mediaSlider" Grid.Row="0" Grid.Column="1" Maximum="100" />
+
+                        <HorizontalStackLayout Grid.Row="1" Grid.Column="0" VerticalOptions="Center">
+                            <Label Text="🔔" FontSize="18" VerticalOptions="Center" />
+                            <Label Text="Alarm" FontAttributes="Bold" VerticalOptions="Center" Margin="8,0,0,0" />
+                        </HorizontalStackLayout>
+                        <Slider x:Name="alarmSlider" Grid.Row="1" Grid.Column="1" Maximum="100" />
+
+                        <HorizontalStackLayout Grid.Row="2" Grid.Column="0" VerticalOptions="Center">
+                            <Label Text="🔈" FontSize="18" VerticalOptions="Center" />
+                            <Label Text="Notifications" FontAttributes="Bold" VerticalOptions="Center" Margin="8,0,0,0" />
+                        </HorizontalStackLayout>
+                        <Slider x:Name="notificationSlider" Grid.Row="2" Grid.Column="1" Maximum="100" />
+
+                        <HorizontalStackLayout Grid.Row="3" Grid.Column="0" VerticalOptions="Center">
+                            <Label Text="🎵" FontSize="18" VerticalOptions="Center" />
+                            <Label Text="Ringtone" FontAttributes="Bold" VerticalOptions="Center" Margin="8,0,0,0" />
+                        </HorizontalStackLayout>
+                        <Slider x:Name="ringtoneSlider" Grid.Row="3" Grid.Column="1"  Maximum="100" />
+
+                        <HorizontalStackLayout Grid.Row="4" Grid.Column="0" VerticalOptions="Center">
+                            <Label Text="☀️" FontSize="18" VerticalOptions="Center" />
+                            <Label Text="Brightness" FontAttributes="Bold" VerticalOptions="Center" Margin="8,0,0,0" />
+                        </HorizontalStackLayout>
+                        <Slider x:Name="brightnessSlider" Grid.Row="4" Grid.Column="1" Maximum="1" Minimum="0" />
+                    </Grid>
+
+                    <!-- Ringtone button placed in Sounds card -->
+                    <Button
+                        x:Name="ringtoneButton"
+                        Text="Select Ringtone"
+                        HeightRequest="52"
+                        CornerRadius="12"
+                        BackgroundColor="#6A39FF"
+                        TextColor="White"
+                        FontAttributes="Bold"
+                        HorizontalOptions="Fill" />
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Connectivity Card (moved to second) -->
+            <Frame CornerRadius="12" Padding="12" HasShadow="False" BackgroundColor="White" BorderColor="#E6E6E6">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="Connectivity" FontAttributes="Bold" />
+
+                    <Grid ColumnSpacing="8" RowSpacing="8">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+
+                        <!-- Bluetooth row -->
+                        <HorizontalStackLayout Grid.Row="0" Grid.Column="0" VerticalOptions="Center">
+                            <Label Text="🔵" FontSize="18" VerticalOptions="Center" />
+                            <Label Text="Bluetooth" FontAttributes="Bold" VerticalOptions="Center" Margin="8,0,0,0" />
+                        </HorizontalStackLayout>
+                        <Switch x:Name="bluetoothSwitch" Grid.Row="0" Grid.Column="1" Toggled="OnBluetoothToggled" VerticalOptions="Center" />
+                        
+                    </Grid>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Select Apps to Launch section (third) -->
+            <Frame CornerRadius="12" Padding="12" HasShadow="False" BackgroundColor="White" BorderColor="#E6E6E6">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="Select Apps to Launch" FontAttributes="Bold" />
+                    <VerticalStackLayout Spacing="8" Padding="0,8,0,0">
+                        <Button x:Name="selectAppsButton" Text="Apps" Clicked="OnSelectAppsClicked" BackgroundColor="#6A39FF" TextColor="White" CornerRadius="12" HeightRequest="52" HorizontalOptions="Fill" />
+                        <Label x:Name="appsSummaryLabel" Text="No apps selected" FontSize="12" Opacity="0.8" />
+                    </VerticalStackLayout>
+                </VerticalStackLayout>
+            </Frame>
+
+                </VerticalStackLayout>
+            </ScrollView>
+        </Frame>
+    </Grid>
+</ContentPage>
