@@ -474,22 +474,21 @@ namespace PCProfilesApp
             await Navigation.PopModalAsync();
         }
 
-        private void OnItemTapped(object? sender, Microsoft.Maui.Controls.ItemTappedEventArgs e)
+        private void OnItemSelectionChanged(object? sender, SelectionChangedEventArgs e)
         {
             try
             {
-                if (e?.Item is AppItem item)
+                if (e.CurrentSelection?.FirstOrDefault() is AppItem item)
                 {
-                    // Toggle selection when user taps the row (INotifyPropertyChanged will update UI)
+                    // Toggle selection when a row is selected.
                     item.IsSelected = !item.IsSelected;
                 }
             }
-            catch { }
             finally
             {
-                // Clear selection to avoid stuck highlight
-                if (appsListView != null)
-                    appsListView.SelectedItem = null;
+                // Clear selection so the row can be tapped again.
+                if (sender is CollectionView collectionView)
+                    collectionView.SelectedItem = null;
             }
         }
 
