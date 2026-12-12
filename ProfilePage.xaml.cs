@@ -308,7 +308,12 @@ namespace PCProfilesApp
                         {
                             try
                             {
-                                var ai = pm.GetApplicationInfo(pkg, 0);
+                                var ai = pm?.GetApplicationInfo(pkg, 0);
+                                if (ai == null)
+                                {
+                                    names.Add(pkg);
+                                    continue;
+                                }
                                 var label = pm.GetApplicationLabel(ai)?.ToString() ?? pkg;
                                 names.Add(label);
                             }
