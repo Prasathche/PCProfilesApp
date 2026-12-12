@@ -29,7 +29,7 @@ namespace PCProfilesApp
 
         public Task<bool> RequestBluetoothConnectPermissionAsync()
         {
-            if (Build.VERSION.SdkInt < BuildVersionCodes.S)
+            if (!OperatingSystem.IsAndroidVersionAtLeast(31))
                 return Task.FromResult(true);
 
             if (ContextCompat.CheckSelfPermission(this, Manifest.Permission.BluetoothConnect) ==
@@ -58,8 +58,12 @@ namespace PCProfilesApp
 
         public Task<bool> ToggleBluetoothAsync(bool enabled)
         {
-            var changed = BluetoothAdapter.DefaultAdapter is { } adapter &&
-                (enabled ? adapter.Enable() : adapter.Disable());
+            if (OperatingSystem.IsAndroidVersionAtLeast(33))
+                return Task.FromResult(false); // Android 13+ does not allow apps to toggle Bluetooth directly.
+
+            var bluetoothManager = (BluetoothManager?)GetSystemService(BluetoothService);
+            var adapter = bluetoothManager?.Adapter;
+            var changed = adapter != null && (enabled ? adapter.Enable() : adapter.Disable());
 
             if (changed)
                 WeakReferenceMessenger.Default.Send(new BluetoothStateChangedMessage(enabled));
@@ -89,9 +93,14 @@ namespace PCProfilesApp
             if (requestCode != RingtonePickerRequestCode)
                 return;
 
-            var pickedUri = resultCode == Result.Ok
-                ? data?.GetParcelableExtra("android.intent.extra.ringtone.PICKED_URI")?.ToString()
-                : null;
+            string? pickedUri = null;
+            if (resultCode == Result.Ok && data != null)
+            {
+                var uri = OperatingSystem.IsAndroidVersionAtLeast(33)
+                    ? data.GetParcelableExtra<Android.Net.Uri>("android.intent.extra.ringtone.PICKED_URI")
+                    : data.GetParcelableExtra("android.intent.extra.ringtone.PICKED_URI") as Android.Net.Uri;
+                pickedUri = uri?.ToString();
+            }
             RingtonePickerTcs?.TrySetResult(pickedUri);
             RingtonePickerTcs = null;
         }
