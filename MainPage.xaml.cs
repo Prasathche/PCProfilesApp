@@ -183,7 +183,8 @@ namespace PCProfilesApp
             try
             {
                 var snackbar = Snackbar.Make(message, duration: TimeSpan.FromSeconds(3));
-                await snackbar.Show();
+                if (snackbar != null)
+                    await snackbar.Show();
             }
             catch { }
         }
@@ -231,7 +232,7 @@ namespace PCProfilesApp
 
         private async void OnProfileTapped(object? sender, EventArgs e)
         {
-            if ((sender as Frame)?.BindingContext is not Profile profile)
+            if ((sender as Border)?.BindingContext is not Profile profile)
                 return;
 
             var (success, results) = await ApplyProfileAsync(profile);
