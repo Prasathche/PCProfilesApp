@@ -452,8 +452,18 @@ namespace PCProfilesApp
                     {
                         var locationManager = (Android.Locations.LocationManager?)
                             Android.App.Application.Context.GetSystemService(Android.Content.Context.LocationService);
-                        var locationAlreadyMatches = locationManager != null &&
-                            locationManager.IsLocationEnabled == p.IsLocationEnabled;
+                        var locationAlreadyMatches = false;
+                        if (locationManager != null)
+                        {
+                            if (OperatingSystem.IsAndroidVersionAtLeast(28))
+                                locationAlreadyMatches = locationManager.IsLocationEnabled == p.IsLocationEnabled;
+                            else
+                            {
+                                var gpsEnabled = locationManager.IsProviderEnabled(Android.Locations.LocationManager.GpsProvider);
+                                var networkEnabled = locationManager.IsProviderEnabled(Android.Locations.LocationManager.NetworkProvider);
+                                locationAlreadyMatches = (gpsEnabled || networkEnabled) == p.IsLocationEnabled;
+                            }
+                        }
 
                         if (locationAlreadyMatches)
                         {
