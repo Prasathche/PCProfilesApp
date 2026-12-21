@@ -32,16 +32,16 @@
                         </Grid>
                         <Grid ColumnDefinitions="105,*,38" RowDefinitions="Auto,Auto,Auto,Auto,Auto" ColumnSpacing="8" RowSpacing="12">
                             <Label Grid.Row="0" Text="Media" VerticalOptions="Center" TextColor="#393541" />
-                            <Slider x:Name="mediaSlider" Grid.Row="0" Grid.Column="1" Maximum="100" Minimum="0" />
+                            <Slider x:Name="mediaSlider" Grid.Row="0" Grid.Column="1" Maximum="100" Minimum="0"  ValueChanged="OnVolumeSliderValueChanged" />
                             <Label x:Name="mediaValueLabel" Grid.Row="0" Grid.Column="2" Text="0%" FontSize="12" TextColor="#777184" VerticalOptions="Center" />
                             <Label Grid.Row="1" Text="Alarm" VerticalOptions="Center" TextColor="#393541" />
-                            <Slider x:Name="alarmSlider" Grid.Row="1" Grid.Column="1" Maximum="100" Minimum="0" />
+                            <Slider x:Name="alarmSlider" Grid.Row="1" Grid.Column="1" Maximum="100" Minimum="0"  ValueChanged="OnVolumeSliderValueChanged" />
                             <Label x:Name="alarmValueLabel" Grid.Row="1" Grid.Column="2" Text="0%" FontSize="12" TextColor="#777184" VerticalOptions="Center" />
                             <Label Grid.Row="2" Text="Notifications" VerticalOptions="Center" TextColor="#393541" />
-                            <Slider x:Name="notificationSlider" Grid.Row="2" Grid.Column="1" Maximum="100" Minimum="0" />
+                            <Slider x:Name="notificationSlider" Grid.Row="2" Grid.Column="1" Maximum="100" Minimum="0"  ValueChanged="OnVolumeSliderValueChanged" />
                             <Label x:Name="notificationValueLabel" Grid.Row="2" Grid.Column="2" Text="0%" FontSize="12" TextColor="#777184" VerticalOptions="Center" />
                             <Label Grid.Row="3" Text="Ringtone" VerticalOptions="Center" TextColor="#393541" />
-                            <Slider x:Name="ringtoneSlider" Grid.Row="3" Grid.Column="1" Maximum="100" Minimum="0" />
+                            <Slider x:Name="ringtoneSlider" Grid.Row="3" Grid.Column="1" Maximum="100" Minimum="0"  ValueChanged="OnVolumeSliderValueChanged" />
                             <Label x:Name="ringtoneValueLabel" Grid.Row="3" Grid.Column="2" Text="0%" FontSize="12" TextColor="#777184" VerticalOptions="Center" />
                             <Label Grid.Row="4" Text="Brightness" VerticalOptions="Center" TextColor="#393541" />
                             <Slider x:Name="brightnessSlider" Grid.Row="4" Grid.Column="1" Maximum="1" Minimum="0" />
