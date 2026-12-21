@@ -56,19 +56,30 @@ namespace PCProfilesApp
             return Task.FromResult(false);
         }
 
-        public Task<bool> ToggleBluetoothAsync(bool enabled)
+        public async Task<bool> ToggleBluetoothAsync(bool enabled)
         {
+            // Android 12+ requires the Nearby devices / BLUETOOTH_CONNECT permission.
+            if (OperatingSystem.IsAndroidVersionAtLeast(31) &&
+                !await RequestBluetoothConnectPermissionAsync())
+                return false;
+
+            // Android 13+ does not permit apps to toggle Bluetooth directly.
             if (OperatingSystem.IsAndroidVersionAtLeast(33))
-                return Task.FromResult(false); // Android 13+ does not allow apps to toggle Bluetooth directly.
+                return false;
 
             var bluetoothManager = (BluetoothManager?)GetSystemService(BluetoothService);
             var adapter = bluetoothManager?.Adapter;
-            var changed = adapter != null && (enabled ? adapter.Enable() : adapter.Disable());
+            if (adapter == null)
+                return false;
 
+            if (adapter.IsEnabled == enabled)
+                return true;
+
+            var changed = enabled ? adapter.Enable() : adapter.Disable();
             if (changed)
                 WeakReferenceMessenger.Default.Send(new BluetoothStateChangedMessage(enabled));
 
-            return Task.FromResult(changed);
+            return changed;
         }
 
         public override void OnRequestPermissionsResult(
