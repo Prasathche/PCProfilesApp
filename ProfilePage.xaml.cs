@@ -452,6 +452,15 @@ namespace PCProfilesApp
 #endif
         }
 
+        private void OnVolumeSliderValueChanged(object? sender, ValueChangedEventArgs e)
+        {
+            var value = $"{(int)Math.Round(e.NewValue)}%";
+            if (sender == mediaSlider) mediaValueLabel.Text = value;
+            else if (sender == alarmSlider) alarmValueLabel.Text = value;
+            else if (sender == notificationSlider) notificationValueLabel.Text = value;
+            else if (sender == ringtoneSlider) ringtoneValueLabel.Text = value;
+        }
+
         // ---------------------------
         // Simple preference toggle handlers
         // ---------------------------
