@@ -337,61 +337,66 @@ namespace PCProfilesApp
                     results.Add($"Brightness: Failed ({ex.Message})");
                 }
 
-                // Bluetooth toggle: try programmatic toggle via MainActivity helper
+                // Apply Bluetooth preference using the supported Android mechanism.
                 try
                 {
-                    var bluetoothManager = (Android.Bluetooth.BluetoothManager?)Android.App.Application.Context.GetSystemService(Android.Content.Context.BluetoothService);
+                    var bluetoothManager = (Android.Bluetooth.BluetoothManager?)
+                        Android.App.Application.Context.GetSystemService(Android.Content.Context.BluetoothService);
                     var adapter = bluetoothManager?.Adapter;
-                    if (adapter != null)
-                    {
-                        var toggled = false;
-                        if (mainAct != null)
-                        {
-                            try
-                            {
-                                var ok = await mainAct.ToggleBluetoothAsync(p.IsBluetoothEnabled).ConfigureAwait(false);
-                                if (ok)
-                                {
-                                    results.Add($"Bluetooth: Programmatic {(p.IsBluetoothEnabled ? "enable" : "disable")} attempted");
-                                    anySucceeded = true;
-                                    toggled = true;
-                                }
-                                else
-                                {
-                                    results.Add("Bluetooth: Programmatic toggle denied/unavailable");
-                                }
-                            }
-                            catch { results.Add("Bluetooth: Toggle call failed"); }
-                        }
 
-                        if (!toggled)
+                    if (adapter == null)
+                    {
+                        results.Add("Bluetooth: This device does not have a Bluetooth adapter");
+                    }
+                    else
+                    {
+                        // Reading Bluetooth state requires BLUETOOTH_CONNECT on Android 12+.
+                        var permissionGranted = mainAct == null ||
+                            !OperatingSystem.IsAndroidVersionAtLeast(31) ||
+                            await mainAct.RequestBluetoothConnectPermissionAsync();
+
+                        if (!permissionGranted)
                         {
-                            // Fallback: request system enable or open settings to let user toggle
+                            results.Add("Bluetooth: Nearby devices permission was not granted");
+                        }
+                        else if (adapter.IsEnabled == p.IsBluetoothEnabled)
+                        {
+                            results.Add($"Bluetooth: Already {(p.IsBluetoothEnabled ? "enabled" : "disabled")}");
+                        }
+                        else if (OperatingSystem.IsAndroidVersionAtLeast(33))
+                        {
+                            // Android 13+ blocks apps from enabling/disabling Bluetooth directly.
+                            // Enabling uses the OS confirmation dialog; disabling must be done in Settings.
                             var act = Platform.CurrentActivity;
-                            if (p.IsBluetoothEnabled)
+                            if (act == null)
                             {
-                                try
-                                {
-                                    var intent = new Android.Content.Intent(Android.Bluetooth.BluetoothAdapter.ActionRequestEnable);
-                                    intent.AddFlags(Android.Content.ActivityFlags.NewTask);
-                                    act?.StartActivity(intent);
-                                    results.Add("Bluetooth: Request to enable sent (fallback)");
-                                    anySucceeded = true;
-                                }
-                                catch { results.Add("Bluetooth: Fallback enable request failed"); }
+                                results.Add("Bluetooth: Unable to open Android Bluetooth controls");
+                            }
+                            else if (p.IsBluetoothEnabled)
+                            {
+                                var intent = new Android.Content.Intent(Android.Bluetooth.BluetoothAdapter.ActionRequestEnable);
+                                act.StartActivity(intent);
+                                results.Add("Bluetooth: Confirm the Android prompt to enable Bluetooth");
                             }
                             else
                             {
-                                try
-                                {
-                                    var intent = new Android.Content.Intent(Android.Provider.Settings.ActionBluetoothSettings);
-                                    intent.AddFlags(Android.Content.ActivityFlags.NewTask);
-                                    act?.StartActivity(intent);
-                                    results.Add("Bluetooth: Opened Bluetooth settings (fallback)");
-                                    anySucceeded = true;
-                                }
-                                catch { results.Add("Bluetooth: Fallback open settings failed"); }
+                                var intent = new Android.Content.Intent(Android.Provider.Settings.ActionBluetoothSettings);
+                                act.StartActivity(intent);
+                                results.Add("Bluetooth: Turn off Bluetooth in Android Settings");
                             }
+                        }
+                        else if (mainAct != null)
+                        {
+                            var changed = await mainAct.ToggleBluetoothAsync(p.IsBluetoothEnabled);
+                            results.Add(changed
+                                ? $"Bluetooth: {(p.IsBluetoothEnabled ? "enable" : "disable")} request accepted"
+                                : "Bluetooth: Android did not accept the toggle request");
+                            if (changed)
+                                anySucceeded = true;
+                        }
+                        else
+                        {
+                            results.Add("Bluetooth: Main activity unavailable");
                         }
                     }
                 }
