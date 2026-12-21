@@ -232,7 +232,7 @@ namespace PCProfilesApp
 
         private async void OnProfileTapped(object? sender, EventArgs e)
         {
-            if ((sender as Border)?.BindingContext is not Profile profile)
+            if ((sender as VisualElement)?.BindingContext is not Profile profile)
                 return;
 
             var (success, results) = await ApplyProfileAsync(profile);
@@ -518,10 +518,18 @@ namespace PCProfilesApp
                         {
                             results.Add($"Location: Already {(p.IsLocationEnabled ? "enabled" : "disabled")}");
                         }
+                        else if (p.IsLocationEnabled)
+                        {
+                            // Only open Location Settings when the profile requests ON and
+                            // Android reports that device Location is currently OFF.
+                            act.StartActivity(new Android.Content.Intent(Android.Provider.Settings.ActionLocationSourceSettings));
+                            results.Add("Location: Turn on device Location, then return to SmartProfiles");
+                        }
                         else
                         {
-                            act.StartActivity(new Android.Content.Intent(Android.Provider.Settings.ActionLocationSourceSettings));
-                            results.Add($"Location: Confirm/change the setting in Android Location Settings to turn it {(p.IsLocationEnabled ? "on" : "off")}");
+                            // Android does not let ordinary apps switch device Location OFF.
+                            // Avoid repeatedly opening Settings for profiles that request OFF.
+                            results.Add("Location: To turn it off, use Android Quick Settings");
                         }
                     }
                     else results.Add("Location: Android activity unavailable");
