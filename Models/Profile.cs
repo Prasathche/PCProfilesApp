@@ -14,6 +14,7 @@ namespace PCProfilesApp.Models
         public bool IsBluetoothEnabled { get; set; }
         public bool IsWifiEnabled { get; set; }
         public bool IsLocationEnabled { get; set; }
+        public bool IsDoNotDisturbEnabled { get; set; }
         public List<string> AppsToLaunch { get; set; } = new();
     }
 }
