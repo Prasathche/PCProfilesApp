@@ -66,15 +66,15 @@
                 <Border BackgroundColor="White" Stroke="#E8E5EF" StrokeShape="RoundRectangle 18" Padding="16">
                     <VerticalStackLayout Spacing="10">
                         <Label Text="Connectivity" FontSize="18" FontAttributes="Bold" TextColor="#24212B" />
-                        <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto,Auto" RowSpacing="8">
+                        <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,1,Auto,1,Auto" RowSpacing="8">
                             <Label Grid.Row="0" Text="Bluetooth" VerticalOptions="Center" TextColor="#393541" />
                             <Switch x:Name="bluetoothSwitch" Grid.Row="0" Grid.Column="1" Toggled="OnBluetoothToggled" />
                             <BoxView Grid.Row="1" Grid.ColumnSpan="2" HeightRequest="1" BackgroundColor="#F0EEF3" />
-                            <Label Grid.Row="1" Text="Wi-Fi" VerticalOptions="Center" TextColor="#393541" />
-                            <Switch x:Name="wifiSwitch" Grid.Row="1" Grid.Column="1" />
-                            <BoxView Grid.Row="2" Grid.ColumnSpan="2" HeightRequest="1" BackgroundColor="#F0EEF3" />
-                            <Label Grid.Row="2" Text="Location" VerticalOptions="Center" TextColor="#393541" />
-                            <Switch x:Name="locationSwitch" Grid.Row="2" Grid.Column="1" />
+                            <Label Grid.Row="2" Text="Wi-Fi" VerticalOptions="Center" TextColor="#393541" />
+                            <Switch x:Name="wifiSwitch" Grid.Row="2" Grid.Column="1" />
+                            <BoxView Grid.Row="3" Grid.ColumnSpan="2" HeightRequest="1" BackgroundColor="#F0EEF3" />
+                            <Label Grid.Row="4" Text="Location" VerticalOptions="Center" TextColor="#393541" />
+                            <Switch x:Name="locationSwitch" Grid.Row="4" Grid.Column="1" />
                         </Grid>
                         <Label Text="Android opens its system controls when a setting needs your confirmation." FontSize="11" TextColor="#888393" />
                     </VerticalStackLayout>
