@@ -368,6 +368,24 @@ namespace PCProfilesApp
                     }
                 }
 
+                else
+                {
+                    try
+                    {
+                        var notificationManager = (Android.App.NotificationManager?)
+                            ctx.GetSystemService(Android.Content.Context.NotificationService);
+                        if (notificationManager != null && notificationManager.IsNotificationPolicyAccessGranted)
+                        {
+                            notificationManager.SetInterruptionFilter(Android.App.NotificationManager.InterruptionFilterAll);
+                            results.Add("Do Not Disturb: Turned off");
+                        }
+                    }
+                    catch (System.Exception ex)
+                    {
+                        results.Add($"Do Not Disturb: Unable to turn off ({ex.Message})");
+                    }
+                }
+
                 // Apply Bluetooth preference using the supported Android mechanism.
                 try
                 {
