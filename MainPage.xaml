@@ -1,62 +1,61 @@
-﻿<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="PCProfilesApp.MainPage"
-             BackgroundColor="White">
-
-    <Grid RowDefinitions="Auto,*" ColumnDefinitions="*,Auto">
-
-        <!-- Top App Bar (title only) -->
-        <Grid Grid.Row="0" BackgroundColor="#6A39FF" Padding="12,24,12,12" HeightRequest="72">
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="*" />
-                <ColumnDefinition Width="Auto" />
-            </Grid.ColumnDefinitions>
-            <Label Text="Profiles" Grid.Column="0" VerticalOptions="Center" HorizontalOptions="Start" FontSize="24" FontAttributes="Bold" TextColor="White" />
-            <Button x:Name="headerAddButton" Grid.Column="1" Clicked="OnAddProfileClicked" Text="+" FontSize="26" FontAttributes="Bold" BackgroundColor="White" TextColor="#6A39FF" HorizontalOptions="End" VerticalOptions="Center" WidthRequest="52" HeightRequest="52" CornerRadius="26" Padding="0" />
+             BackgroundColor="#F6F5FA">
+    <Grid RowDefinitions="Auto,*">
+        <Grid Grid.Row="0" BackgroundColor="#6235D8" Padding="18,12" HeightRequest="68" ColumnDefinitions="*,Auto">
+            <VerticalStackLayout Spacing="1" VerticalOptions="Center">
+                <Label Text="SmartProfiles" FontSize="22" FontAttributes="Bold" TextColor="White" />
+                <Label Text="Your settings, one tap away" FontSize="11" TextColor="#E7DEFF" />
+            </VerticalStackLayout>
+            <Button x:Name="headerAddButton" Grid.Column="1" Text="＋" FontSize="25" BackgroundColor="White" TextColor="#6235D8" CornerRadius="25" WidthRequest="48" HeightRequest="48" Padding="0" Clicked="OnAddProfileClicked" />
         </Grid>
 
-
-        <!-- Content area -->
-        <AbsoluteLayout Grid.Row="1">
-            <!-- White card container matching the design -->
-            <Border BackgroundColor="White" StrokeShape="RoundRectangle 20" Margin="12" AbsoluteLayout.LayoutBounds="0,0,1,1" AbsoluteLayout.LayoutFlags="All" Padding="12">
+        <Grid Grid.Row="1">
+            <VerticalStackLayout Padding="16,18,16,12" Spacing="14">
+                <Grid ColumnDefinitions="*,Auto">
+                    <Label Text="Your profiles" FontSize="20" FontAttributes="Bold" TextColor="#282431" VerticalOptions="Center" />
+                    <Label Grid.Column="1" Text="Tap a card to activate" FontSize="11" TextColor="#858090" VerticalOptions="Center" />
+                </Grid>
                 <CollectionView x:Name="profilesList" SelectionMode="None" ItemsLayout="VerticalList">
                     <CollectionView.ItemTemplate>
                         <DataTemplate>
-                            <Border Margin="0,8" StrokeShape="RoundRectangle 12" BackgroundColor="#6A39FF" Padding="12" HeightRequest="72">
+                            <Border Margin="0,0,0,12" Stroke="#E7E3EF" StrokeThickness="1" StrokeShape="RoundRectangle 18" BackgroundColor="White" Padding="14">
                                 <Border.GestureRecognizers>
                                     <TapGestureRecognizer Tapped="OnProfileTapped" CommandParameter="{Binding .}" NumberOfTapsRequired="1" />
                                 </Border.GestureRecognizers>
-                                <Grid>
-                                    <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="*" />
-                                        <ColumnDefinition Width="Auto" />
-                                    </Grid.ColumnDefinitions>
-
-                                    <Label Text="{Binding Name}" FontSize="18" FontAttributes="Bold" TextColor="White" VerticalOptions="Center" />
-
-                                    <HorizontalStackLayout Grid.Column="1" Spacing="12" VerticalOptions="Center" HorizontalOptions="End" Margin="0,0,16,0">
-                                        <!-- Increase hit area to reduce mis-clicks -->
-                                        <ImageButton Source="edit.svg" BackgroundColor="Transparent" WidthRequest="44" HeightRequest="44" Padding="10" Clicked="OnEditClicked" CommandParameter="{Binding .}" />
-                                        <ImageButton Source="delete.svg" BackgroundColor="Transparent" WidthRequest="44" HeightRequest="44" Padding="10" Clicked="OnDeleteClicked" CommandParameter="{Binding .}" />
+                                <Grid ColumnDefinitions="48,*,Auto" ColumnSpacing="12">
+                                    <Border Grid.Column="0" BackgroundColor="#F0EBFF" StrokeThickness="0" StrokeShape="RoundRectangle 14" WidthRequest="46" HeightRequest="46" VerticalOptions="Center">
+                                        <Label Text="◈" FontSize="25" TextColor="#6235D8" HorizontalOptions="Center" VerticalOptions="Center" />
+                                    </Border>
+                                    <VerticalStackLayout Grid.Column="1" Spacing="3" VerticalOptions="Center">
+                                        <Label Text="{Binding Name}" FontSize="16" FontAttributes="Bold" TextColor="#282431" />
+                                        <Label Text="Tap to activate this profile" FontSize="11" TextColor="#858090" />
+                                    </VerticalStackLayout>
+                                    <HorizontalStackLayout Grid.Column="2" Spacing="2" VerticalOptions="Center">
+                                        <ImageButton Source="edit.svg" BackgroundColor="Transparent" WidthRequest="38" HeightRequest="42" Padding="9" Clicked="OnEditClicked" CommandParameter="{Binding .}" />
+                                        <ImageButton Source="delete.svg" BackgroundColor="Transparent" WidthRequest="38" HeightRequest="42" Padding="9" Clicked="OnDeleteClicked" CommandParameter="{Binding .}" />
                                     </HorizontalStackLayout>
                                 </Grid>
                             </Border>
                         </DataTemplate>
                     </CollectionView.ItemTemplate>
+                    <CollectionView.EmptyView>
+                        <VerticalStackLayout Padding="28" Spacing="8" HorizontalOptions="Center" VerticalOptions="Center">
+                            <Label Text="◈" FontSize="42" TextColor="#B8A8E8" HorizontalOptions="Center" />
+                            <Label Text="No profiles yet" FontSize="17" FontAttributes="Bold" TextColor="#4B4655" HorizontalOptions="Center" />
+                            <Label Text="Create a profile to save your preferred settings." FontSize="12" TextColor="#858090" HorizontalTextAlignment="Center" />
+                        </VerticalStackLayout>
+                    </CollectionView.EmptyView>
                 </CollectionView>
-            </Border>
-
-            <!-- Loading overlay (hidden by default) -->
-            <Grid x:Name="loadingOverlay" BackgroundColor="#80000000" IsVisible="False" AbsoluteLayout.LayoutBounds="0,0,1,1" AbsoluteLayout.LayoutFlags="All">
+            </VerticalStackLayout>
+            <Grid x:Name="loadingOverlay" BackgroundColor="#80000000" IsVisible="False">
                 <VerticalStackLayout HorizontalOptions="Center" VerticalOptions="Center">
-                    <ActivityIndicator x:Name="loadingIndicator" IsRunning="True" Color="#FFFFFF" WidthRequest="48" HeightRequest="48" />
+                    <ActivityIndicator x:Name="loadingIndicator" IsRunning="True" Color="White" WidthRequest="48" HeightRequest="48" />
                     <Label Text="Loading…" TextColor="White" HorizontalOptions="Center" Margin="0,8,0,0" />
                 </VerticalStackLayout>
             </Grid>
-            <!-- Floating Add Button removed; using header add button instead -->
-        </AbsoluteLayout>
-
+        </Grid>
     </Grid>
-
 </ContentPage>
