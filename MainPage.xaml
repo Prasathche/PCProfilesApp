@@ -22,14 +22,17 @@
                     <CollectionView.ItemTemplate>
                         <DataTemplate>
                             <Border Margin="0,0,0,12" Stroke="#E7E3EF" StrokeThickness="1" StrokeShape="RoundRectangle 18" BackgroundColor="White" Padding="14">
-                                <Border.GestureRecognizers>
-                                    <TapGestureRecognizer Tapped="OnProfileTapped" CommandParameter="{Binding .}" NumberOfTapsRequired="1" />
-                                </Border.GestureRecognizers>
                                 <Grid ColumnDefinitions="48,*,Auto" ColumnSpacing="12">
                                     <Border Grid.Column="0" BackgroundColor="#F0EBFF" StrokeThickness="0" StrokeShape="RoundRectangle 14" WidthRequest="46" HeightRequest="46" VerticalOptions="Center">
+                                        <Border.GestureRecognizers>
+                                            <TapGestureRecognizer Tapped="OnProfileTapped" CommandParameter="{Binding .}" />
+                                        </Border.GestureRecognizers>
                                         <Label Text="◈" FontSize="25" TextColor="#6235D8" HorizontalOptions="Center" VerticalOptions="Center" />
                                     </Border>
                                     <VerticalStackLayout Grid.Column="1" Spacing="3" VerticalOptions="Center">
+                                        <VerticalStackLayout.GestureRecognizers>
+                                            <TapGestureRecognizer Tapped="OnProfileTapped" CommandParameter="{Binding .}" />
+                                        </VerticalStackLayout.GestureRecognizers>
                                         <Label Text="{Binding Name}" FontSize="16" FontAttributes="Bold" TextColor="#282431" />
                                         <Label Text="Tap to activate this profile" FontSize="11" TextColor="#858090" />
                                     </VerticalStackLayout>
