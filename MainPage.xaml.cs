@@ -337,6 +337,37 @@ namespace PCProfilesApp
                     results.Add($"Brightness: Failed ({ex.Message})");
                 }
 
+                // Apply Android Do Not Disturb using Priority interruptions.
+                if (p.IsDoNotDisturbEnabled)
+                {
+                    try
+                    {
+                        var notificationManager = (Android.App.NotificationManager?)
+                            ctx.GetSystemService(Android.Content.Context.NotificationService);
+                        if (notificationManager == null)
+                        {
+                            results.Add("Do Not Disturb: Notification service unavailable");
+                        }
+                        else if (!notificationManager.IsNotificationPolicyAccessGranted)
+                        {
+                            var dndIntent = new Android.Content.Intent(Android.Provider.Settings.ActionNotificationPolicyAccessSettings);
+                            dndIntent.AddFlags(Android.Content.ActivityFlags.NewTask);
+                            ctx.StartActivity(dndIntent);
+                            results.Add("Do Not Disturb: Allow SmartProfiles access, then apply this profile again");
+                        }
+                        else
+                        {
+                            notificationManager.SetInterruptionFilter(Android.App.NotificationManager.InterruptionFilterPriority);
+                            anySucceeded = true;
+                            results.Add("Do Not Disturb: Priority only enabled");
+                        }
+                    }
+                    catch (System.Exception ex)
+                    {
+                        results.Add($"Do Not Disturb: Failed ({ex.Message})");
+                    }
+                }
+
                 // Apply Bluetooth preference using the supported Android mechanism.
                 try
                 {
