@@ -69,7 +69,7 @@ namespace PCProfilesApp
             }
 
             // Image size: 0 when no icon, 40 when icon available. Bound in XAML to collapse spacing before icons are loaded.
-            public int IconVisibleSize => _icon != null ? 40 : 0;
+            public int IconVisibleSize => _icon != null ? 48 : 0;
 
             public event PropertyChangedEventHandler? PropertyChanged;
 
@@ -355,7 +355,7 @@ namespace PCProfilesApp
                                     }
                                     else
                                     {
-                                        var targetSize = 64;
+                                        var targetSize = 96;
                                         var bitmap = Android.Graphics.Bitmap.CreateBitmap(targetSize, targetSize, Android.Graphics.Bitmap.Config.Argb8888!);
                                         var canvas = new Android.Graphics.Canvas(bitmap);
                                         drawable.SetBounds(0, 0, canvas.Width, canvas.Height);
