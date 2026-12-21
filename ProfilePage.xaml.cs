@@ -91,11 +91,12 @@ namespace PCProfilesApp
                     selectedRingtoneName = bound.RingtoneTitle;
                 }
 
-                ringtoneButton.Text = selectedRingtoneName;
+                ringtoneButton.Text = string.IsNullOrWhiteSpace(selectedRingtoneUri) ? "Choose ringtone (optional)" : selectedRingtoneName;
                 try { ringtoneSlider.Value = bound.RingtoneVolume; } catch { }
 
                 // Load toggle preferences
                 bluetoothSwitch.IsToggled = bound.IsBluetoothEnabled;
+                doNotDisturbSwitch.IsToggled = bound.IsDoNotDisturbEnabled;
                 wifiSwitch.IsToggled = bound.IsWifiEnabled;
                 locationSwitch.IsToggled = bound.IsLocationEnabled;
 
@@ -125,8 +126,9 @@ namespace PCProfilesApp
                 headerTitleLabel.Text = "Create Profile";
                 this.Title = headerTitleLabel.Text;
 
-                ringtoneButton.Text = string.IsNullOrWhiteSpace(newBound.RingtoneTitle) ? "Select Ringtone" : newBound.RingtoneTitle;
+                ringtoneButton.Text = string.IsNullOrWhiteSpace(newBound.RingtoneTitle) ? "Choose ringtone (optional)" : newBound.RingtoneTitle;
                 bluetoothSwitch.IsToggled = newBound.IsBluetoothEnabled;
+                doNotDisturbSwitch.IsToggled = newBound.IsDoNotDisturbEnabled;
                 wifiSwitch.IsToggled = newBound.IsWifiEnabled;
                 locationSwitch.IsToggled = newBound.IsLocationEnabled;
                 appsToLaunch = newBound.AppsToLaunch ?? new System.Collections.Generic.List<string>();
@@ -160,10 +162,6 @@ namespace PCProfilesApp
             if (string.IsNullOrWhiteSpace(nameEntry.Text))
                 missing.Add("Profile Name");
 
-            if (string.IsNullOrWhiteSpace(selectedRingtoneName) ||
-                string.Equals(selectedRingtoneName, "Select Ringtone", StringComparison.OrdinalIgnoreCase))
-                missing.Add("Ringtone");
-
             if (missing.Count > 0)
             {
                 // Build concise missing fields message
@@ -172,20 +170,6 @@ namespace PCProfilesApp
                 // Show error popup (non-blocking) and do not navigate
                 _ = ShowAutoPopup(msg);
                 return;
-            }
-
-            // Do not allow saving if ringtone volume is zero (user must select audible ringtone level)
-            try
-            {
-                if ((int)ringtoneSlider.Value == 0)
-                {
-                    _ = ShowAutoPopup("Ringtone volume cannot be 0%. Please increase it before saving.");
-                    return;
-                }
-            }
-            catch
-            {
-                // If ringtoneSlider is unexpectedly null, fall back to existing behavior (allow save to proceed to other checks)
             }
 
             // Ensure the profile name is capitalized (first letter uppercase)
@@ -216,6 +200,7 @@ namespace PCProfilesApp
                 IsBluetoothEnabled = bluetoothSwitch.IsToggled,
                 IsWifiEnabled = wifiSwitch.IsToggled,
                 IsLocationEnabled = locationSwitch.IsToggled,
+                IsDoNotDisturbEnabled = doNotDisturbSwitch.IsToggled,
                 AppsToLaunch = appsToLaunch
             };
 
@@ -241,6 +226,7 @@ namespace PCProfilesApp
                 existingProfile.IsBluetoothEnabled = newProfile.IsBluetoothEnabled;
                 existingProfile.IsWifiEnabled = newProfile.IsWifiEnabled;
                 existingProfile.IsLocationEnabled = newProfile.IsLocationEnabled;
+                existingProfile.IsDoNotDisturbEnabled = newProfile.IsDoNotDisturbEnabled;
                 existingProfile.AppsToLaunch = new System.Collections.Generic.List<string>(newProfile.AppsToLaunch ?? new System.Collections.Generic.List<string>());
             }
             else
