@@ -406,6 +406,71 @@ namespace PCProfilesApp
                 }
 
 
+                // Android 10+ does not allow ordinary apps to toggle Wi-Fi directly.
+                // Open the system Internet panel so the user can confirm/change Wi-Fi.
+                try
+                {
+                    var act = Platform.CurrentActivity;
+                    if (act != null)
+                    {
+                        var wifiManager = (Android.Net.Wifi.WifiManager?)
+                            Android.App.Application.Context.GetSystemService(Android.Content.Context.WifiService);
+                        var wifiAlreadyMatches = wifiManager != null &&
+                            wifiManager.IsWifiEnabled == p.IsWifiEnabled;
+
+                        if (wifiAlreadyMatches)
+                        {
+                            results.Add($"Wi-Fi: Already {(p.IsWifiEnabled ? "enabled" : "disabled")}");
+                        }
+                        else
+                        {
+                            try
+                            {
+                                act.StartActivity(new Android.Content.Intent("android.settings.panel.action.INTERNET_CONNECTIVITY"));
+                                results.Add($"Wi-Fi: Use the Android Internet panel to turn it {(p.IsWifiEnabled ? "on" : "off")}");
+                            }
+                            catch
+                            {
+                                act.StartActivity(new Android.Content.Intent(Android.Provider.Settings.ActionWifiSettings));
+                                results.Add("Wi-Fi: Change the setting in Android Wi-Fi Settings");
+                            }
+                        }
+                    }
+                    else results.Add("Wi-Fi: Android activity unavailable");
+                }
+                catch (System.Exception ex)
+                {
+                    results.Add($"Wi-Fi: Unable to open Android controls ({ex.Message})");
+                }
+
+                // Device Location is controlled by Android. Open system Location Settings
+                // when the saved profile's requested state differs from the current state.
+                try
+                {
+                    var act = Platform.CurrentActivity;
+                    if (act != null)
+                    {
+                        var locationManager = (Android.Locations.LocationManager?)
+                            Android.App.Application.Context.GetSystemService(Android.Content.Context.LocationService);
+                        var locationAlreadyMatches = locationManager != null &&
+                            locationManager.IsLocationEnabled == p.IsLocationEnabled;
+
+                        if (locationAlreadyMatches)
+                        {
+                            results.Add($"Location: Already {(p.IsLocationEnabled ? "enabled" : "disabled")}");
+                        }
+                        else
+                        {
+                            act.StartActivity(new Android.Content.Intent(Android.Provider.Settings.ActionLocationSourceSettings));
+                            results.Add($"Location: Confirm/change the setting in Android Location Settings to turn it {(p.IsLocationEnabled ? "on" : "off")}");
+                        }
+                    }
+                    else results.Add("Location: Android activity unavailable");
+                }
+                catch (System.Exception ex)
+                {
+                    results.Add($"Location: Unable to open Android controls ({ex.Message})");
+                }
 
                 // Launch selected apps (package names)
                 try
