@@ -357,7 +357,7 @@ namespace PCProfilesApp
                         }
                         else
                         {
-                            notificationManager.SetInterruptionFilter(Android.App.NotificationManager.InterruptionFilterPriority);
+                            notificationManager.SetInterruptionFilter(Android.App.InterruptionFilter.Priority);
                             anySucceeded = true;
                             results.Add("Do Not Disturb: Priority only enabled");
                         }
@@ -376,7 +376,7 @@ namespace PCProfilesApp
                             ctx.GetSystemService(Android.Content.Context.NotificationService);
                         if (notificationManager != null && notificationManager.IsNotificationPolicyAccessGranted)
                         {
-                            notificationManager.SetInterruptionFilter(Android.App.NotificationManager.InterruptionFilterAll);
+                            notificationManager.SetInterruptionFilter(Android.App.InterruptionFilter.All);
                             results.Add("Do Not Disturb: Turned off");
                         }
                     }
