@@ -3,147 +3,91 @@
     x:Class="PCProfilesApp.ProfilePage"
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-    Shell.NavBarIsVisible="False">
+    Shell.NavBarIsVisible="False"
+    BackgroundColor="#F6F5FA">
 
     <Grid RowDefinitions="Auto,*">
-
-        <!-- Top App Bar (merged with back button) -->
-        <Grid Grid.Row="0" BackgroundColor="#6A39FF" Padding="12,24,12,12" HeightRequest="72">
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="Auto" />
-                <ColumnDefinition Width="*" />
-                <ColumnDefinition Width="Auto" />
-            </Grid.ColumnDefinitions>
-
-            <Button x:Name="profileBackButton" Grid.Column="0" Clicked="OnProfileBackClicked" Text="←" FontSize="20" BackgroundColor="Transparent" TextColor="White" WidthRequest="44" HeightRequest="144" VerticalOptions="Center" Margin="0,0,0,0" TranslationY="-8" />
-                <Label x:Name="headerTitleLabel" Grid.Column="1" FontSize="20" FontAttributes="Bold" TextColor="White" HorizontalOptions="Start" VerticalOptions="Center" Margin="8,0,0,0" />
-            <Button x:Name="headerSaveButton" Grid.Column="2" Clicked="OnSaveClicked" Text="💾" FontSize="22" FontAttributes="Bold" BackgroundColor="White" TextColor="#6A39FF" HorizontalOptions="End" VerticalOptions="Center" WidthRequest="52" HeightRequest="52" CornerRadius="26" Padding="0" />
+        <Grid Grid.Row="0" BackgroundColor="#6235D8" Padding="16,12" HeightRequest="64">
+            <Grid ColumnDefinitions="48,*,52">
+                <Button Grid.Column="0" Text="‹" FontSize="32" Padding="0" BackgroundColor="Transparent" TextColor="White" Clicked="OnProfileBackClicked" />
+                <Label x:Name="headerTitleLabel" Grid.Column="1" Text="Create Profile" FontSize="20" FontAttributes="Bold" TextColor="White" VerticalOptions="Center" />
+                <Button x:Name="headerSaveButton" Grid.Column="2" Text="✓" FontSize="25" BackgroundColor="White" TextColor="#6235D8" CornerRadius="26" WidthRequest="48" HeightRequest="48" Padding="0" Clicked="OnSaveClicked" />
+            </Grid>
         </Grid>
 
-        <Border Grid.Row="1" BackgroundColor="White" StrokeShape="RoundRectangle 20" Margin="12" Padding="12" Stroke="#E6E6E6">
-            <ScrollView VerticalScrollBarVisibility="Never" HorizontalScrollBarVisibility="Never">
-                <VerticalStackLayout Padding="8" Spacing="18">
-
-            
-            <!-- Name (limit to 15 chars) -->
-            <Entry x:Name="nameEntry" Placeholder="Enter profile name" MaxLength="15" />
-
-            <!-- Sounds Card (moved ringtone here) -->
-            <Border StrokeShape="RoundRectangle 12" Padding="12" BackgroundColor="White" Stroke="#E6E6E6">
-                <VerticalStackLayout Spacing="12">
-                    <Label Text="Sounds" FontAttributes="Bold" />
-
-                    <Grid ColumnSpacing="8" RowSpacing="12">
-                        <Grid.RowDefinitions>
-                            <RowDefinition Height="Auto" />
-                            <RowDefinition Height="Auto" />
-                            <RowDefinition Height="Auto" />
-                            <RowDefinition Height="Auto" />
-                            <RowDefinition Height="Auto" />
-                        </Grid.RowDefinitions>
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="Auto" />
-                            <ColumnDefinition Width="*" />
-                        </Grid.ColumnDefinitions>
-
-                        <HorizontalStackLayout Grid.Row="0" Grid.Column="0" VerticalOptions="Center">
-                            <Label Text="🔊" FontSize="18" VerticalOptions="Center" />
-                            <Label Text="Media" FontAttributes="Bold" VerticalOptions="Center" Margin="8,0,0,0" />
-                        </HorizontalStackLayout>
-                        <Slider x:Name="mediaSlider" Grid.Row="0" Grid.Column="1" Maximum="100" />
-
-                        <HorizontalStackLayout Grid.Row="1" Grid.Column="0" VerticalOptions="Center">
-                            <Label Text="🔔" FontSize="18" VerticalOptions="Center" />
-                            <Label Text="Alarm" FontAttributes="Bold" VerticalOptions="Center" Margin="8,0,0,0" />
-                        </HorizontalStackLayout>
-                        <Slider x:Name="alarmSlider" Grid.Row="1" Grid.Column="1" Maximum="100" />
-
-                        <HorizontalStackLayout Grid.Row="2" Grid.Column="0" VerticalOptions="Center">
-                            <Label Text="🔈" FontSize="18" VerticalOptions="Center" />
-                            <Label Text="Notifications" FontAttributes="Bold" VerticalOptions="Center" Margin="8,0,0,0" />
-                        </HorizontalStackLayout>
-                        <Slider x:Name="notificationSlider" Grid.Row="2" Grid.Column="1" Maximum="100" />
-
-                        <HorizontalStackLayout Grid.Row="3" Grid.Column="0" VerticalOptions="Center">
-                            <Label Text="🎵" FontSize="18" VerticalOptions="Center" />
-                            <Label Text="Ringtone" FontAttributes="Bold" VerticalOptions="Center" Margin="8,0,0,0" />
-                        </HorizontalStackLayout>
-                        <Slider x:Name="ringtoneSlider" Grid.Row="3" Grid.Column="1"  Maximum="100" />
-
-                        <HorizontalStackLayout Grid.Row="4" Grid.Column="0" VerticalOptions="Center">
-                            <Label Text="☀️" FontSize="18" VerticalOptions="Center" />
-                            <Label Text="Brightness" FontAttributes="Bold" VerticalOptions="Center" Margin="8,0,0,0" />
-                        </HorizontalStackLayout>
-                        <Slider x:Name="brightnessSlider" Grid.Row="4" Grid.Column="1" Maximum="1" Minimum="0" />
-                    </Grid>
-
-                    <!-- Ringtone button placed in Sounds card -->
-                    <Button
-                        x:Name="ringtoneButton"
-                        Text="Select Ringtone"
-                        HeightRequest="52"
-                        CornerRadius="12"
-                        BackgroundColor="#6A39FF"
-                        TextColor="White"
-                        FontAttributes="Bold"
-                        HorizontalOptions="Fill" />
+        <ScrollView Grid.Row="1" VerticalScrollBarVisibility="Never">
+            <VerticalStackLayout Padding="16,18,16,28" Spacing="16">
+                <VerticalStackLayout Spacing="6">
+                    <Label Text="PROFILE DETAILS" FontSize="12" FontAttributes="Bold" TextColor="#777184" />
+                    <Border BackgroundColor="White" Stroke="#E8E5EF" StrokeShape="RoundRectangle 16" Padding="14">
+                        <Entry x:Name="nameEntry" Placeholder="Give your profile a name" MaxLength="15" FontSize="17" />
+                    </Border>
                 </VerticalStackLayout>
-            </Border>
 
-            <!-- Connectivity Card (moved to second) -->
-            <Border StrokeShape="RoundRectangle 12" Padding="12" BackgroundColor="White" Stroke="#E6E6E6">
-                <VerticalStackLayout Spacing="8">
-                    <Label Text="Connectivity" FontAttributes="Bold" />
-
-                    <Grid ColumnSpacing="8" RowSpacing="8">
-                        <Grid.RowDefinitions>
-                            <RowDefinition Height="Auto" />
-                            <RowDefinition Height="Auto" />
-                            <RowDefinition Height="Auto" />
-                        </Grid.RowDefinitions>
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="*" />
-                            <ColumnDefinition Width="Auto" />
-                        </Grid.ColumnDefinitions>
-
-                        <!-- Bluetooth row -->
-                        <HorizontalStackLayout Grid.Row="0" Grid.Column="0" VerticalOptions="Center">
-                            <Label Text="🔵" FontSize="18" VerticalOptions="Center" />
-                            <Label Text="Bluetooth" FontAttributes="Bold" VerticalOptions="Center" Margin="8,0,0,0" />
-                        </HorizontalStackLayout>
-                        <Switch x:Name="bluetoothSwitch" Grid.Row="0" Grid.Column="1" Toggled="OnBluetoothToggled" VerticalOptions="Center" />
-
-                        <!-- Wi-Fi row -->
-                        <HorizontalStackLayout Grid.Row="1" Grid.Column="0" VerticalOptions="Center">
-                            <Label Text="📶" FontSize="18" VerticalOptions="Center" />
-                            <Label Text="Wi-Fi" FontAttributes="Bold" VerticalOptions="Center" Margin="8,0,0,0" />
-                        </HorizontalStackLayout>
-                        <Switch x:Name="wifiSwitch" Grid.Row="1" Grid.Column="1" VerticalOptions="Center" />
-
-                        <!-- Location row -->
-                        <HorizontalStackLayout Grid.Row="2" Grid.Column="0" VerticalOptions="Center">
-                            <Label Text="📍" FontSize="18" VerticalOptions="Center" />
-                            <Label Text="Location" FontAttributes="Bold" VerticalOptions="Center" Margin="8,0,0,0" />
-                        </HorizontalStackLayout>
-                        <Switch x:Name="locationSwitch" Grid.Row="2" Grid.Column="1" VerticalOptions="Center" />
-                    </Grid>
-                    <Label Text="When you apply a profile, Android will ask you to confirm or open system controls for these settings." FontSize="12" Opacity="0.7" />
-                </VerticalStackLayout>
-            </Border>
-
-            <!-- Select Apps to Launch section (third) -->
-            <Border StrokeShape="RoundRectangle 12" Padding="12" BackgroundColor="White" Stroke="#E6E6E6">
-                <VerticalStackLayout Spacing="8">
-                    <Label Text="Select Apps to Launch" FontAttributes="Bold" />
-                    <VerticalStackLayout Spacing="8" Padding="0,8,0,0">
-                        <Button x:Name="selectAppsButton" Text="Apps" Clicked="OnSelectAppsClicked" BackgroundColor="#6A39FF" TextColor="White" CornerRadius="12" HeightRequest="52" HorizontalOptions="Fill" />
-                        <Label x:Name="appsSummaryLabel" Text="No apps selected" FontSize="12" Opacity="0.8" />
+                <Border BackgroundColor="White" Stroke="#E8E5EF" StrokeShape="RoundRectangle 18" Padding="16">
+                    <VerticalStackLayout Spacing="14">
+                        <Grid ColumnDefinitions="*,Auto">
+                            <Label Text="Sound &amp; volume" FontSize="18" FontAttributes="Bold" TextColor="#24212B" />
+                            <Label Grid.Column="1" Text="0–100%" FontSize="12" TextColor="#888393" VerticalOptions="Center" />
+                        </Grid>
+                        <Grid ColumnDefinitions="105,*,38" RowDefinitions="Auto,Auto,Auto,Auto,Auto" ColumnSpacing="8" RowSpacing="12">
+                            <Label Grid.Row="0" Text="Media" VerticalOptions="Center" TextColor="#393541" />
+                            <Slider x:Name="mediaSlider" Grid.Row="0" Grid.Column="1" Maximum="100" Minimum="0" />
+                            <Label x:Name="mediaValueLabel" Grid.Row="0" Grid.Column="2" Text="0%" FontSize="12" TextColor="#777184" VerticalOptions="Center" />
+                            <Label Grid.Row="1" Text="Alarm" VerticalOptions="Center" TextColor="#393541" />
+                            <Slider x:Name="alarmSlider" Grid.Row="1" Grid.Column="1" Maximum="100" Minimum="0" />
+                            <Label x:Name="alarmValueLabel" Grid.Row="1" Grid.Column="2" Text="0%" FontSize="12" TextColor="#777184" VerticalOptions="Center" />
+                            <Label Grid.Row="2" Text="Notifications" VerticalOptions="Center" TextColor="#393541" />
+                            <Slider x:Name="notificationSlider" Grid.Row="2" Grid.Column="1" Maximum="100" Minimum="0" />
+                            <Label x:Name="notificationValueLabel" Grid.Row="2" Grid.Column="2" Text="0%" FontSize="12" TextColor="#777184" VerticalOptions="Center" />
+                            <Label Grid.Row="3" Text="Ringtone" VerticalOptions="Center" TextColor="#393541" />
+                            <Slider x:Name="ringtoneSlider" Grid.Row="3" Grid.Column="1" Maximum="100" Minimum="0" />
+                            <Label x:Name="ringtoneValueLabel" Grid.Row="3" Grid.Column="2" Text="0%" FontSize="12" TextColor="#777184" VerticalOptions="Center" />
+                            <Label Grid.Row="4" Text="Brightness" VerticalOptions="Center" TextColor="#393541" />
+                            <Slider x:Name="brightnessSlider" Grid.Row="4" Grid.Column="1" Maximum="1" Minimum="0" />
+                            <Label Text=" " Grid.Row="4" Grid.Column="2" />
+                        </Grid>
+                        <Button x:Name="ringtoneButton" Text="Choose ringtone (optional)" HeightRequest="48" CornerRadius="12" BackgroundColor="#F0EBFF" TextColor="#5730C5" FontAttributes="Bold" />
                     </VerticalStackLayout>
-                </VerticalStackLayout>
-            </Border>
+                </Border>
 
-                </VerticalStackLayout>
-            </ScrollView>
-        </Border>
+                <Border BackgroundColor="#F0EBFF" Stroke="#DED4FF" StrokeShape="RoundRectangle 18" Padding="16">
+                    <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto">
+                        <VerticalStackLayout Spacing="4">
+                            <Label Text="Do Not Disturb" FontSize="18" FontAttributes="Bold" TextColor="#30234F" />
+                            <Label Text="Use Android Priority mode to silence interruptions except allowed people and apps." FontSize="12" TextColor="#655A7A" />
+                            <Label Text="Priority only" FontSize="12" FontAttributes="Bold" TextColor="#6235D8" Margin="0,4,0,0" />
+                        </VerticalStackLayout>
+                        <Switch x:Name="doNotDisturbSwitch" Grid.Column="1" VerticalOptions="Center" />
+                        <Label Grid.Row="1" Grid.ColumnSpan="2" Text="Android may ask you to grant Do Not Disturb access the first time you apply this profile." FontSize="11" TextColor="#655A7A" Margin="0,12,0,0" />
+                    </Grid>
+                </Border>
+
+                <Border BackgroundColor="White" Stroke="#E8E5EF" StrokeShape="RoundRectangle 18" Padding="16">
+                    <VerticalStackLayout Spacing="10">
+                        <Label Text="Connectivity" FontSize="18" FontAttributes="Bold" TextColor="#24212B" />
+                        <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto,Auto" RowSpacing="8">
+                            <Label Grid.Row="0" Text="Bluetooth" VerticalOptions="Center" TextColor="#393541" />
+                            <Switch x:Name="bluetoothSwitch" Grid.Row="0" Grid.Column="1" Toggled="OnBluetoothToggled" />
+                            <BoxView Grid.Row="1" Grid.ColumnSpan="2" HeightRequest="1" BackgroundColor="#F0EEF3" />
+                            <Label Grid.Row="1" Text="Wi-Fi" VerticalOptions="Center" TextColor="#393541" />
+                            <Switch x:Name="wifiSwitch" Grid.Row="1" Grid.Column="1" />
+                            <BoxView Grid.Row="2" Grid.ColumnSpan="2" HeightRequest="1" BackgroundColor="#F0EEF3" />
+                            <Label Grid.Row="2" Text="Location" VerticalOptions="Center" TextColor="#393541" />
+                            <Switch x:Name="locationSwitch" Grid.Row="2" Grid.Column="1" />
+                        </Grid>
+                        <Label Text="Android opens its system controls when a setting needs your confirmation." FontSize="11" TextColor="#888393" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border BackgroundColor="White" Stroke="#E8E5EF" StrokeShape="RoundRectangle 18" Padding="16">
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="Apps to launch" FontSize="18" FontAttributes="Bold" TextColor="#24212B" />
+                        <Button x:Name="selectAppsButton" Text="Choose apps" Clicked="OnSelectAppsClicked" BackgroundColor="#F0EBFF" TextColor="#5730C5" CornerRadius="12" HeightRequest="48" />
+                        <Label x:Name="appsSummaryLabel" Text="No apps selected" FontSize="12" TextColor="#888393" />
+                    </VerticalStackLayout>
+                </Border>
+            </VerticalStackLayout>
+        </ScrollView>
     </Grid>
 </ContentPage>
